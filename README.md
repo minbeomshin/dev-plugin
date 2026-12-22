@@ -27,8 +27,9 @@ claude plugin install dev-plugin@minbeomshin
 |------|------|
 | `session-start` | 세션 시작 — 프리플라이트 점검, Issue 생성, 작업 브랜치 생성, 구현 |
 | `session-end` | 세션 종료 — 커밋, push, PR 생성. `--unattended` 또는 env `DEV_PLUGIN_SESSION_END_UNATTENDED`면 무인 모드 |
+| `design-doc-review` | 노션 설계문서 검토 — 문서 종류(새 시스템·구조 변경·기능 추가·기능 수정)를 판단해 구조를 먼저 보고 상세 설계까지 검토, 수정 / 추가 / 더 좋은 설계를 심각도(필수·권장·참고)와 함께 보고. 연결된 노션 MCP 서버를 모두 조회해 문서가 열리는 쪽을 쓴다. 노션 댓글은 확인 후에만 단다 |
 
-두 스킬은 `scripts/detect-integration.sh`로 통합 브랜치를 판정한다. 원격에 `develop`이 있으면 git-flow(base `develop`), 없으면 GitHub Flow(base `main`).
+`session-start`·`session-end`는 `scripts/detect-integration.sh`로 통합 브랜치를 판정한다. 원격에 `develop`이 있으면 git-flow(base `develop`), 없으면 GitHub Flow(base `main`).
 
 ## Hooks
 
